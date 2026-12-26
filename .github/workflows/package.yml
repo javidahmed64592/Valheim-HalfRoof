@@ -1,0 +1,15 @@
+name: Package for Thunderstore
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: javidahmed64592/actions-valheim-mods/actions/setup/setup-dotnet@main
+      - uses: javidahmed64592/actions-valheim-mods/actions/build/package@main
