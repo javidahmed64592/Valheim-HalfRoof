@@ -100,7 +100,7 @@ internal sealed class MeshCutter(Vector3 center, Vector3 axis, float length, Roo
             submeshes.Add(kept);
         }
 
-        Place(output, shifted, nodeToRoot, rootToNode);
+        Place(output, shifted, submeshes, nodeToRoot, rootToNode);
         return output.ToMesh(source, submeshes);
     }
 
@@ -167,8 +167,11 @@ internal sealed class MeshCutter(Vector3 center, Vector3 axis, float length, Roo
         }
     }
 
-    /// <summary>Slides the far side back, squashes if needed, moves it around the middle and back to node space.</summary>
-    private void Place(VertexData output, List<bool> shifted, Matrix4x4 nodeToRoot, Matrix4x4 rootToNode)
+    /// <summary>
+    /// Slides the far side back, closes the seam, squashes if needed, and moves it around the middle and back to node
+    /// space.
+    /// </summary>
+    private void Place(VertexData output, List<bool> shifted, List<List<int>> submeshes, Matrix4x4 nodeToRoot, Matrix4x4 rootToNode)
     {
         // The squash is linear in root space; in node space it's rootToNode * squash * nodeToRoot.
         Matrix4x4 squash = Matrix4x4.identity;
@@ -184,6 +187,7 @@ internal sealed class MeshCutter(Vector3 center, Vector3 axis, float length, Roo
         Matrix4x4 normalMatrix = nodeSquash.inverse.transpose;
 
         Seam seam = new();
+        List<Vector3> points = [];
         for (int i = 0; i < output.Positions.Count; i++)
         {
             Vector3 point = nodeToRoot.MultiplyPoint3x4(output.Positions[i]);
@@ -197,8 +201,14 @@ internal sealed class MeshCutter(Vector3 center, Vector3 axis, float length, Roo
                 seam.Add(i, point, shifted[i]);
             }
 
-            float fromEnd = Vector3.Dot(point - _firstEnd, _axis);
-            point -= _axis * (fromEnd * (1f - _squash));
+            points.Add(point);
+        }
+
+        seam.Close(points, submeshes);
+        for (int i = 0; i < points.Count; i++)
+        {
+            float fromEnd = Vector3.Dot(points[i] - _firstEnd, _axis);
+            Vector3 point = points[i] - (_axis * (fromEnd * (1f - _squash)));
             output.Positions[i] = rootToNode.MultiplyPoint3x4(point + _offset);
         }
 

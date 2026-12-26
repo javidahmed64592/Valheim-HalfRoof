@@ -35,7 +35,7 @@ internal static class RoofRegistry
         Ridge("wood_roof_top_67", Middle),
 
         // Shingles
-        .. Slope("darkwood_roof", OneShingle, new RoofCut(-0.68f, 1.118f)),
+        .. Slope("darkwood_roof", OneShingle, new RoofCut(-0.4f, 1.118f)),
         .. Slope("darkwood_roof_45", OneShingle, new RoofCut(-0.724f, 1.4142f)),
         // Three rows of shingles: one is taken out, which leaves two whole ones.
         .. Slope("darkwood_roof_67", OneShingle, new RoofCut(-0.221f, 1.4907f)),

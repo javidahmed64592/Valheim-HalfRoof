@@ -15,7 +15,7 @@ Smaller versions of the game's roofs that look as if they had always been there:
 
 1. `SlopeFrame` finds the middle, the width and the direction of the slope from the snap points, and says where each point goes. The middle moves towards the root by as much as the roof gets smaller, so snap points stay on the game's 0.5 m grid.
 2. `MeshReader` gets the mesh. The shingle roofs' meshes can't be read by mods, as the game only keeps them on the graphics card, so they are copied back from there.
-3. `MeshCutter` cuts the new, worn and broken looks. `Seam` evens out the shading where the two sides meet.
+3. `MeshCutter` cuts the new, worn and broken looks. `Seam` moves the two sides together and evens out the shading where they meet.
 4. Everything else, such as colliders, snow and debris, goes under a scaled node. Its thickness stays.
 5. `RoofIcon` takes a picture for the hammer.
 
@@ -36,6 +36,7 @@ Worlds are saved with the prefab names, so they can never change. They are the g
 
 ## Good to Know
 
+- Shingles, straw and beams aren't equally thick everywhere, so the two sides of a cut are up to a few centimetres apart. Without `Seam` that shows as a line you can see through. Corners more than 5 cm apart belong to different shingles or layers of straw, so they stay.
 - The game's steps between light and dark are hard. The planks under the 67° roofs are shaded as if they were bent, so without `Seam` a cut shows there as a dark band.
 - A dedicated server has no meshes to cut and no icons to make. It only needs the colliders and snap points.
 - Jotunn's pictures have jagged edges and are darker than the game's icons. `RoofIcon` takes them eight times as large, shrinks them to the game's 64 pixels and brightens them.
