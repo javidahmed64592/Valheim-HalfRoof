@@ -81,8 +81,9 @@ internal sealed class MeshCutter(Vector3 center, Vector3 axis, float length, Roo
             {
                 int a = triangles[i], b = triangles[i + 1], c = triangles[i + 2];
                 float ta = along[a], tb = along[b], tc = along[c];
-                bool left = ta <= _cut.Start + SideEpsilon && tb <= _cut.Start + SideEpsilon && tc <= _cut.Start + SideEpsilon;
-                bool right = ta >= _cut.End - SideEpsilon && tb >= _cut.End - SideEpsilon && tc >= _cut.End - SideEpsilon;
+                // With nothing to take out, everything stays on one side and there is no seam.
+                bool left = _cut.Length <= 0f || (ta <= _cut.Start + SideEpsilon && tb <= _cut.Start + SideEpsilon && tc <= _cut.Start + SideEpsilon);
+                bool right = !left && ta >= _cut.End - SideEpsilon && tb >= _cut.End - SideEpsilon && tc >= _cut.End - SideEpsilon;
                 if (left || right)
                 {
                     kept.Add(AddOriginal(a, right));

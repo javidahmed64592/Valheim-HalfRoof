@@ -9,6 +9,9 @@ namespace HalfRoof.Pieces;
 /// <param name="length">How much is taken out.</param>
 internal sealed class RoofCut(float start, float length)
 {
+    /// <summary>Takes nothing out, so the whole roof is squashed to half.</summary>
+    public static readonly RoofCut Nothing = new(0f, 0f);
+
     /// <summary>Where the slab starts.</summary>
     public float Start { get; } = start;
 

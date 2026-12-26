@@ -28,6 +28,7 @@ Worlds are saved with the prefab names, so they can never change. They are the g
 - **Half height keeps the angle.** It's half the rise and half the run, so two of them make one full slope.
 - **Ridges only get narrower.** They have no slope of their own to halve.
 - **Cuts take out whole shingles or tiles.** One of three shingles is less than half, so the other two are squashed by a quarter, which shows less than a cut shingle. Grausten loses two of its five tiles. Thatch has no pattern across it and loses exactly half.
+- **The 26° shingle slope is squashed to half its height, not cut.** It has three rows of shingles, each half a shingle to the side of the last, so no part can be taken out without a step in the pattern. Its shingles are half as long, like those of the quarter corners.
 - **A roof whose mesh can't be read is squashed instead**, with a warning in the log, so it's still there.
 - **Names and descriptions are the game's own**, with the size after them, so they work in every language.
 - **The price is the share of the original, rounded up.** Half a thatch roof costs 1 wood, but so does a quarter.

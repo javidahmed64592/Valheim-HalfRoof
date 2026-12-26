@@ -68,6 +68,12 @@ public class RoofRegistryTests
         });
     }
 
+    [Fact]
+    public void ARoofThatNothingIsTakenOutOfIsSquashedToHalf()
+    {
+        Assert.Equal(0.5f, RoofCut.Nothing.SquashFor(2.236f), 3);
+    }
+
     [Theory]
     [InlineData(2, 1, 1)]
     [InlineData(1, 1, 1)]
