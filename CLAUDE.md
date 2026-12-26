@@ -2,7 +2,7 @@
 
 Half and quarter sized roofs so you can build with more precision.
 
-A Valheim mod made with BepInEx, Harmony and Jotunn.
+A Valheim mod made with BepInEx and Jotunn.
 
 ## Before you change something
 
@@ -15,16 +15,18 @@ A Valheim mod made with BepInEx, Harmony and Jotunn.
 ```sh
 dotnet build -c Release                             # Needs VALHEIM_DIR and BEPINEX_PROFILE_DIR
 dotnet format --verify-no-changes                   # A build doesn't report every style error that CI does
-dotnet test tests/Tests.csproj                      # Unit tests, if there are any; they run without the game
-devharness --profile Dev check game-checks/<file>.py # Checks in the real game, if there are any
+dotnet test tests/Tests.csproj                      # Unit tests; they run without the game
+devharness --profile Dev check game-checks/roofs.py # Checks in the real game
 ```
 
 The `ci-local` skill runs what CI runs.
 
 ## Rules
 
-- Files that all mods share, such as `Core/SafePatcher.cs`, are changed in ModKit's `mod-template/` first. CI warns when a copy here differs.
-- A patch class without `[Feature]` is core: if it fails, the whole mod turns off.
+- Files that all mods share, such as `Directory.Build.props`, are changed in ModKit's `mod-template/` first. CI warns when a copy here differs.
 - Player-facing text is a token in `Translations/English.json`.
 - Every change that players notice gets a line under `## Unreleased` in `CHANGELOG.md`.
 - Never commit anything from the game: no assets, no decompiled code.
+- Add roofs in `Pieces/RoofRegistry.cs`, in the hammer's order.
+- Find and look at cuts with ModKit; don't guess positions.
+- Never rename or remove a roof: it would vanish from players' worlds. Names have to contain "roof", which No Slip On Roof goes by.

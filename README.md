@@ -6,19 +6,35 @@
 
 Half and quarter sized roofs so you can build with more precision.
 
+![Build Menu](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/build_menu.png)
+
+| Roof type | Slopes (half width, half height and quarter) | Corners (quarter)     | Ridges (half width) |
+| --------- | -------------------------------------------- | --------------------- | ------------------- |
+| Thatch    | 26°, 45° and 67°                             | 26°, 45° and 67°      | 26°, 45° and 67°    |
+| Shingle   | 26°, 45° and 67°                             | 26°, 45° and 67°      | 26°, 45° and 67°    |
+| Grausten  | 45°, plain and arched                        | 45°, plain and arched | -                   |
+
+Half height is half as long down the slope, at the same angle. A quarter is half the width and half the height.
+
+![Thatch](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/thatch.png)
+![Shingle](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/shingle.png)
+![Grausten](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/grausten.png)
+![Corners](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/corners.png)
+
 ## Configuration
 
-The settings are in `BepInEx/config/javidahmed64592.halfroof.cfg`.
-`DisabledFeatures` under `[Debug]` is for testing: it turns parts of the mod off by name. Leave it empty to play normally.
+This mod has no settings.
 
 ## Compatibility
 
-- If a game update breaks part of the mod, that part turns off on its own and the log says which one; the rest keeps working.
+- Everyone on a server needs the mod, and so does the server.
+- Other mods that add roofs should work alongside this one, as these are separate pieces.
 - This mod has not been tested with a gamepad, only with keyboard and mouse.
 
 ## Uninstalling
 
-Nothing is saved to your world or character, so the mod can be removed at any time.
+Half and quarter roofs disappear from the world when the mod is removed, so anything resting on them may collapse.
+Replace them with vanilla roofs first if you want to keep a build standing.
 
 ## License
 
