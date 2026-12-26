@@ -6,18 +6,20 @@
 
 Half and quarter sized roofs so you can build with more precision.
 
-| Roof     | Slopes: half width, half height and quarter | Corners: quarter | Ridges: half width |
-| -------- | ------------------------------------------- | ---------------- | ------------------ |
-| Thatch   | 26°, 45° and 67°                            | 26°, 45° and 67° | 26°, 45° and 67°   |
-| Shingle  | 26°, 45° and 67°                            | 26°, 45° and 67° | 26°, 45° and 67°   |
-| Grausten | 45°, plain and arched                       | 45°, both sides  | -                  |
+![Build Menu](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/build_menu.png)
 
-- **Half width** is 1m wide instead of 2m.
-- **Half height** is half as long down the slope, at the same angle.
-- **Quarter** is both.
+| Roof type | Slopes (half width, half height and quarter) | Corners (quarter)     | Ridges (half width) |
+| --------- | -------------------------------------------- | --------------------- | ------------------- |
+| Thatch    | 26°, 45° and 67°                             | 26°, 45° and 67°      | 26°, 45° and 67°    |
+| Shingle   | 26°, 45° and 67°                             | 26°, 45° and 67°      | 26°, 45° and 67°    |
+| Grausten  | 45°, plain and arched                        | 45°, plain and arched | -                   |
 
-The 46 roofs are in the hammer's Roofing tab. They need the same crafting station as the full-size roof, and cost half or a quarter of it, rounded up.
-They snap to the game's roofs, and keep the rain off just like them.
+Half height is half as long down the slope, at the same angle. A quarter is half the width and half the height.
+
+![Thatch](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/thatch.png)
+![Shingle](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/shingle.png)
+![Grausten](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/grausten.png)
+![Corners](https://github.com/javidahmed64592/Valheim-HalfRoof/raw/main/images/corners.png)
 
 ## Configuration
 
@@ -31,8 +33,8 @@ This mod has no settings.
 
 ## Uninstalling
 
-Half and quarter roofs disappear from the world when the mod is removed.
-Replace them with vanilla roofs first if you want to keep a building dry.
+Half and quarter roofs disappear from the world when the mod is removed, so anything resting on them may collapse.
+Replace them with vanilla roofs first if you want to keep a build standing.
 
 ## License
 
